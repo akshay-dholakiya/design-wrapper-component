@@ -31,7 +31,7 @@
 import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import sidebarColors from '../../theme/colors';
-import { borderRadius, componentSpacing, spacing } from '../../theme/spacing';
+import { borderRadius, componentSpacing, layout, spacing } from '../../theme/spacing';
 import { fontStyles } from '../../theme/colors';
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
@@ -59,12 +59,16 @@ const BASE = {
 
 const BASE_SM = {
   ...BASE,
+  height: layout.height.sm, // same as Button sm
+  boxSizing: 'border-box',
   ...componentSpacing.input.sm,
   ...fontStyles.bodySmall,
 };
 
 const BASE_MD = {
   ...BASE,
+  height: layout.height.md, // same as Button md
+  boxSizing: 'border-box',
   ...componentSpacing.input.md,
   ...fontStyles.body,
 };
