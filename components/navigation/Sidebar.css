@@ -500,3 +500,105 @@ color: var(--sidebar-danger);
         transform: translateY(-50%) translateX(0);
     }
 }
+/* Profile hover card (rich tooltip) */
+.menu-item-tooltip-card {
+    white-space: normal;
+    padding: 0;
+    min-width: 270px;
+    max-width: 340px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.profile-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: linear-gradient(135deg, rgba(var(--sidebar-primary-rgb), 0.22), rgba(var(--sidebar-primary-rgb), 0.04));
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.profile-card-avatar {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--sidebar-primary-from), var(--sidebar-primary-to));
+    box-shadow: 0 0 0 2px rgba(var(--sidebar-primary-rgb), 0.35);
+}
+
+.profile-card-id {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-card-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--sidebar-text-primary);
+}
+
+.profile-card-email {
+    font-size: 11.5px;
+    color: var(--sidebar-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-card-status {
+    flex: none;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.profile-card-status.on {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.15);
+}
+
+.profile-card-status.off {
+    color: var(--sidebar-danger);
+    background: rgba(var(--sidebar-danger-rgb), 0.15);
+}
+
+.profile-card-rows {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 14px 10px;
+}
+
+.profile-card-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 7px 0;
+    font-size: 12.5px;
+    border-bottom: 1px dashed var(--sidebar-border);
+}
+
+.profile-card-row:last-child {
+    border-bottom: 0;
+}
+
+.profile-card-label {
+    flex: none;
+    color: var(--sidebar-text-secondary);
+}
+
+.profile-card-value {
+    color: var(--sidebar-text-primary);
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+}

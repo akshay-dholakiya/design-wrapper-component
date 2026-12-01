@@ -94,6 +94,46 @@ const profileIcon = (
 const PROD_PROFILE_URL = "https://auth.eagleyesoc.ai/profile";
 const LOCAL_PROFILE_URL = "https://auth.local.eagleyesoc.ai/profile";
 
+// Hover card for the Profile item: everything the auth app's /me returns.
+// Exported so a consumer with its own Profile item can pass it as `tooltip`.
+export const ProfileCard = ({ user }) => {
+  const ctx = user?.current_context;
+  const name = [user?.first_name, user?.last_name].filter(Boolean).join(" ") || user?.username || "User";
+  const initials = name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const rows = [
+    ["Username", user?.username],
+    ["User ID", user?.user_id],
+    ["Provider", ctx?.provider?.name ?? user?.active_provider?.name],
+    ["Tenant", ctx?.tenant?.name],
+    ["Team", ctx?.team?.name],
+    ["Context", ctx?.type && `${ctx.type}${ctx.version != null ? ` · v${ctx.version}` : ""}`],
+  ].filter(([, v]) => v != null && v !== "");
+  return (
+      <div className="profile-card">
+        <div className="profile-card-head">
+          <span className="profile-card-avatar">{initials}</span>
+          <div className="profile-card-id">
+            <span className="profile-card-name">{name}</span>
+            <span className="profile-card-email">{user?.email}</span>
+          </div>
+          {user?.is_active != null && (
+              <span className={`profile-card-status ${user.is_active ? "on" : "off"}`}>
+                {user.is_active ? "Active" : "Inactive"}
+              </span>
+          )}
+        </div>
+        <div className="profile-card-rows">
+          {rows.map(([k, v]) => (
+              <div key={k} className="profile-card-row">
+                <span className="profile-card-label">{k}</span>
+                <span className="profile-card-value">{String(v)}</span>
+              </div>
+          ))}
+        </div>
+      </div>
+  );
+};
+
 const Sidebar = ({
                    menuItems = [],
                    bottomMenuItems = [],
@@ -102,6 +142,7 @@ const Sidebar = ({
                    showLogout = false,
                    onLogout,
                    profileUrl: profileUrlProp = null, // optional override; null = built-in prod/local URL
+                   user, // /me payload; when set, hovering the built-in Profile item shows all of it
                  }) => {
   // Read theme fresh on every render — bypasses the module-level cache
   // frozen at SSR time (see getLiveSidebarColors' own doc comment).
@@ -182,7 +223,7 @@ const Sidebar = ({
 
   const resolvedBottomMenuItems = [
     ...bottomMenuItems,
-    ...(showProfile ? [{ title: "Profile", icon: profileIcon, path: profileUrl }] : []),
+    ...(showProfile ? [{ title: "Profile", icon: profileIcon, path: profileUrl, tooltip: user && <ProfileCard user={user} /> }] : []),
     {
       title: isFullscreen ? "Exit Full Screen" : "Full Screen",
       icon: isFullscreen ? exitFullscreenIcon : fullscreenIcon,
@@ -273,7 +314,9 @@ const MenuItem = ({ item, open, cssVariables }) => {
   const active = !isActionItem && (location.pathname === item.path || isParentActive);
 
   const showFloatingSubmenu = !open && hasChildren && floatingOpen;
-  const showTooltip = !open && !hasChildren && tooltipOpen;
+  // a rich `tooltip` also shows while the sidebar is expanded; plain titles only when collapsed
+  const hoverable = !hasChildren && (!open || Boolean(item.tooltip));
+  const showTooltip = hoverable && tooltipOpen;
 
   useEffect(() => {
     if (open) {
@@ -396,14 +439,14 @@ const MenuItem = ({ item, open, cssVariables }) => {
   };
 
   const handleLeafMouseEnter = () => {
-    if (!open && !hasChildren) {
+    if (hoverable) {
       updateTooltipPosition();
       setTooltipOpen(true);
     }
   };
 
   const handleLeafMouseLeave = () => {
-    if (!open && !hasChildren) setTooltipOpen(false);
+    if (hoverable) setTooltipOpen(false);
   };
 
   const renderMenuTarget = (menuItem, content, key, onNavigate) => {
@@ -569,14 +612,14 @@ const MenuItem = ({ item, open, cssVariables }) => {
             typeof document !== "undefined" &&
             createPortal(
                 <div
-                    className="menu-item-tooltip menu-item-tooltip-portal"
+                    className={`menu-item-tooltip menu-item-tooltip-portal${item.tooltip ? " menu-item-tooltip-card" : ""}`}
                     style={{
                       ...cssVariables,
                       top: `${tooltipPosition.top}px`,
                       left: `${tooltipPosition.left + 10}px`,
                     }}
                 >
-                  {item.title}
+                  {item.tooltip || item.title}
                 </div>,
                 document.body
             )}
