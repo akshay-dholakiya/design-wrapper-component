@@ -18,6 +18,8 @@ export interface SidebarProps {
   showProfile?: boolean;
   showLogout?: boolean;
   onLogout?: () => void;
+  /** Overrides the Profile link; null/omitted keeps the built-in prod/local URL. */
+  profileUrl?: string | null;
 }
 
 declare const Sidebar: React.FC<SidebarProps>;

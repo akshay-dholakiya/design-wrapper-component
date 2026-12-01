@@ -101,6 +101,7 @@ const Sidebar = ({
                    showProfile = true,
                    showLogout = false,
                    onLogout,
+                   profileUrl: profileUrlProp = null, // optional override; null = built-in prod/local URL
                  }) => {
   // Read theme fresh on every render — bypasses the module-level cache
   // frozen at SSR time (see getLiveSidebarColors' own doc comment).
@@ -113,13 +114,15 @@ const Sidebar = ({
   // available there) and corrects to the local one client-side post-mount —
   // reading window.location.hostname during render would mismatch the
   // server-rendered href on local dev.
-  const [profileUrl, setProfileUrl] = useState(PROD_PROFILE_URL);
+  const [defaultProfileUrl, setDefaultProfileUrl] = useState(PROD_PROFILE_URL);
 
   useEffect(() => {
     if (window.location.hostname.endsWith("local.eagleyesoc.ai")) {
-      setProfileUrl(LOCAL_PROFILE_URL);
+      setDefaultProfileUrl(LOCAL_PROFILE_URL);
     }
   }, []);
+
+  const profileUrl = profileUrlProp ?? defaultProfileUrl;
 
   const handleToggle = () => {
     const newOpenState = !open;
