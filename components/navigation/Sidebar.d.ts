@@ -7,6 +7,8 @@ export interface SidebarMenuItem {
   onClick?: () => void;
   variant?: string;
   disabled?: boolean;
+  /** rich hover content shown instead of the title (also when expanded) */
+  tooltip?: React.ReactNode;
   children?: SidebarMenuItem[];
 }
 
@@ -18,7 +20,11 @@ export interface SidebarProps {
   showProfile?: boolean;
   showLogout?: boolean;
   onLogout?: () => void;
+  /** /me payload; hovering the built-in Profile item shows all of it */
+  user?: Record<string, any>;
 }
+
+export const ProfileCard: React.FC<{ user?: Record<string, any> }>;
 
 declare const Sidebar: React.FC<SidebarProps>;
 export default Sidebar;
