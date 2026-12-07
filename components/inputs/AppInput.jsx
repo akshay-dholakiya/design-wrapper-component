@@ -48,7 +48,7 @@
 
 import { useState, forwardRef } from 'react';
 import sidebarColors, { fontStyles } from '../../theme/colors';
-import { borderRadius, componentSpacing, spacing } from '../../theme/spacing';
+import { borderRadius, componentSpacing, layout, spacing } from '../../theme/spacing';
 
 // Detect whether the active theme is a light theme by sniffing
 // the canvas background — light themes use near-white hues (>= 0xe0).
@@ -71,10 +71,14 @@ const isLightTheme = (() => {
 const SIZE = {
   sm: {
     ...componentSpacing.input.sm,
+    height: layout.height.sm, // same as Button sm
+    boxSizing: 'border-box',
     ...fontStyles.bodySmall,
   },
   md: {
     ...componentSpacing.input.md,
+    height: layout.height.md, // same as Button md
+    boxSizing: 'border-box',
     ...fontStyles.body,
   },
 };
