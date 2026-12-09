@@ -140,12 +140,18 @@ function NativeSelect({
     appearance: 'none',
     WebkitAppearance: 'none',
     paddingRight: '2.25rem',
+    // Fixed height + 12px vertical padding left ~16px for the text and clipped it.
+    paddingTop: 0,
+    paddingBottom: 0,
     ...style,
   };
 
   return (
     <div style={{ position: 'relative', width: '100%' }} className={className}>
       <select
+        // Remount when the option list changes size so a preselected value is
+        // re-applied after options load late (tenant/team/role lists are async).
+        key={normalise(options).length}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
