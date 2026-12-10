@@ -61,6 +61,7 @@ export const Permission ={
         CUSTOM_RULE_UPDATE: "edr:customRule_update",
         CUSTOM_RULE_DELETE: "edr:customRule_delete",
         DASHBOARD_READ: "edr:dashboard_read",
+        THREAT_FEED_DEPLOY_MANAGE: "edr:threatFeedDeploy_manage",
     },
 
     TI: {
